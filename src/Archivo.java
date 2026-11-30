@@ -23,7 +23,11 @@ public class Archivo {
 	
 	
 	public void borrarArchivo() {
-		
+		if(!archivo.exists()) {
+			System.out.println("Archivo inexistente");
+		}else {
+			archivo.delete();
+		}
 	}
 	
 	public void ordenarPalabras(String[] palabras) {
