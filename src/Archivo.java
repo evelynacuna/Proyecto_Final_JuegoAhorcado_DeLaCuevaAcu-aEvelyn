@@ -1,4 +1,7 @@
 import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.Scanner;
 
 public class Archivo {
@@ -28,7 +31,16 @@ public class Archivo {
 		if(!archivo.exists()) {
 			System.out.println("Archivo inexistente");
 		}else {
-			archivo.delete();
+			try {
+				FileWriter fw = new FileWriter(archivo);
+				PrintWriter pw = new PrintWriter(fw);
+				
+				pw.print("");
+				System.out.println("El archivo ha sido borrado CORRECTAMENTE");
+				pw.close();
+			}catch(IOException e) {
+				System.out.println("Error al eliminar el archivo");
+			}
 		}
 	}
 	
