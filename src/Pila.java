@@ -1,47 +1,58 @@
 
 public class Pila {
 
-	private char[] c;
+	private char[] letraIngresada;
 	private int peak;
 	
 	public Pila(int tamaño) {
-		char[] c = new char[tamaño];
+		letraIngresada = new char [tamaño];
 		peak = -1;
 	}
 	
-	public void insertar(char letra) {
+	public void insertarLetra(char letra) {
+		if(emptyStack()) {
+			peak++;
+			letraIngresada[peak] = letra;
+			
+		}else {
+			System.out.println("La pila se encuentra llena");
+		}
+			
+		}
+	
+	private boolean pilaLlena() {
+		
+		return true;
+	}
+	
+	
+	private boolean pilaVacia() {
+		
+		return true;
 		
 	}
 	
-	public void eliminar() {
+	public void eliminarCima() {
 		
 	}
 	
 	public char mostrarCima() {
-		
 		return '\0';
-		
 	}
 	
-	public int elementosExistentes() {
-		
+	public int cantidadLetras() {
 		return 0;
 	}
 	
-	public void vaciarPila() {
-		
-	}
-	
-	public boolean verificarLetra() {
-		
+	public boolean letraRepetida(char c) {
 		return false;
 	}
 	
-	
-	public char obtenerLetras (char[] letras) {
+	public char[] obtenerLetras() {
 		
-		return '\0';
 	}
 	
-	
+	public void eliminarLetras() {
+		
+	}
 }

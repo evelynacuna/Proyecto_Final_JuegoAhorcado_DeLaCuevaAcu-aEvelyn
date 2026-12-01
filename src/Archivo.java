@@ -32,7 +32,6 @@ public class Archivo {
 		int eng = 0; // Para las palabras en ingles
 		int n; //Cantidad de palabras a ingresar
 		
-		String palabras[] = new String[esp + eng];
 		try {
 
 			System.out.println("\n===== LLENAR ARCHIVO =====");
@@ -41,9 +40,10 @@ public class Archivo {
 							// entre a la condición
 
 				System.out.print("\nIngrese la cantidad de palabras con las que desea jugar: ");
-				n = sc.nextInt();
+				
 				try {
-
+					n = sc.nextInt();
+					sc.nextLine();
 					if (n <= 0) {
 						System.out.println("\nError. Debe de ingresar un número mayor a 0");
 						continue;
@@ -52,9 +52,13 @@ public class Archivo {
 					break;
 				} catch (InputMismatchException e) {
 					System.out.println("\nError. Debe de ingresar un NÚMERO");
+					sc.nextLine();
 				}
 
 			}
+			
+			String palabras[] = new String[n];
+
 
 			fr = new FileReader(archivo);
 			br = new BufferedReader(fr);
@@ -65,26 +69,36 @@ public class Archivo {
 			do {
 				while (true) {
 					System.out.print("\n¿Cuántas en español?: ");
-					esp = sc.nextInt();
+					
 
-					sc.nextLine();
 					try {
+						esp = sc.nextInt();
+						sc.nextLine();
 						if (esp <= 0) {
-							System.out.println("\nError. Debe de ingresar un número mayor a 0");
+							System.out.println("\nERROR!. Debe de ingresar un número MAYOR a 0");
+							continue;
 						}
 						break;
 					} catch (InputMismatchException e) {
-						System.out.println("Error. Debe de ingresar un NÚMERO");
+						System.out.println("ERROR!. Debe de ingresar un NÚMERO");
+						sc.nextLine();
 					}
 				}
 				while (true) {
 					System.out.print("¿Cuantás en inglés?: ");
-					eng = sc.nextInt();
 
 					try {
+						eng = sc.nextInt();
+						sc.nextLine();
+						
+						if(eng <=0) {
+							System.out.println("\n ERROR! Debe de ingresar un numero MAYOR a 0");
+							continue;
+						}
 						break;
 					} catch (InputMismatchException e) {
-						System.out.println("Error. Debe de ingresar un NÚMERO");
+						System.out.println("ERROR!. Debe de ingresar un NÚMERO");
+						sc.nextLine();
 					}
 
 				}
@@ -103,7 +117,7 @@ public class Archivo {
 							System.out.print("Palabra " + (i + 1) + ": ");
 							String wo = sc.nextLine().toUpperCase().trim();
 
-							pw.print(wo);
+							pw.println(wo);
 
 						}
 					}
@@ -114,7 +128,7 @@ public class Archivo {
 							System.out.print("Palabra " + (i + 1) + ": ");
 							String wo2 = sc.nextLine().toUpperCase().trim();
 
-							pw.print(wo2);
+							pw.println(wo2);
 
 						}
 					}
