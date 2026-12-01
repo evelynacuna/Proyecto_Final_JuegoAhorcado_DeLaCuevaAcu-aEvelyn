@@ -264,7 +264,6 @@ public class Archivo {
 			System.out.println("Cargando palabras.......");
 			System.out.println("Total de palabras cargadas: " + n);
 
-			
 		} catch (FileNotFoundException e) {
 			System.out.println("Archivo inexistente");
 		} catch (NumberFormatException e) {
@@ -303,31 +302,31 @@ public class Archivo {
 	}
 
 	public void ordenarPalabras(String[] palabras) {
-		
+
 		ordenamientoShell(palabras, 0, esp);
 		ordenamientoShell(palabras, esp, esp + eng);
 	}
-	
+
 	public void ordenamientoShell(String[] palabras, int inicio, int fin) {
-		
+
 		int salto = (fin - inicio) / 2;
-		
-		while(salto> 0) {
-			for(int i = inicio + salto; i< fin; i++) {
+
+		while (salto > 0) {
+			for (int i = inicio + salto; i < fin; i++) {
 				String aux = palabras[i];
-				
+
 				int j = i;
-				
-				while(j - salto >= inicio && palabras[j-salto].compareTo(aux)> 0) {
+
+				while (j - salto >= inicio && palabras[j - salto].compareTo(aux) > 0) {
 					palabras[j] = palabras[j - salto];
 					j = j - salto;
 				}
-				
+
 				palabras[j] = aux;
 			}
-			salto = salto/2;
+			salto = salto / 2;
 		}
-		
+
 	}
 
 	public void menu() {
@@ -369,10 +368,10 @@ public class Archivo {
 				break;
 
 			case "4":
-				//System.out.println(Arrays.toString(cargarPalabras()));
-				String []palabras = cargarPalabras();
-				
-				if(palabras!= null) {
+				// System.out.println(Arrays.toString(cargarPalabras()));
+				String[] palabras = cargarPalabras();
+
+				if (palabras != null) {
 					ordenarPalabras(palabras);
 				}
 				System.out.println("Comenzando el juego....");
