@@ -42,6 +42,9 @@ public class Pila {
 	}
 	
 	public char mostrarCima() {
+		if(pilaLlena()) {
+			return letraIngresada[peak];
+		}
 		return '\0';
 	}
 	
