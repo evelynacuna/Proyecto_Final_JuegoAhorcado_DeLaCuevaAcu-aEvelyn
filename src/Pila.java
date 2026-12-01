@@ -49,18 +49,32 @@ public class Pila {
 	}
 	
 	public int cantidadLetras() {
-		return 0;
+		
+		return peak+1;
 	}
 	
 	public boolean letraRepetida(char c) {
+		for (int i = 0; i <= peak; i++) {
+			if(letraIngresada[i]== c) {
+			return true;
+			}
+		}
 		return false;
 	}
 	
 	public char[] obtenerLetras() {
+		char[] tamañoLetras = new char[peak+1];
 		
+		for (int i = 0; i <= peak; i++) {
+			tamañoLetras[i] = letraIngresada[i];
+		}
+		return tamañoLetras;
 	}
 	
 	public void eliminarLetras() {
-		
+		if(peak >= 0) {
+			peak = -1;
+			System.out.println("La pila ha sido ELIMINADA");
+		}
 	}
 }
