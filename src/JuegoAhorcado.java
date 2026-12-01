@@ -5,14 +5,19 @@ public class JuegoAhorcado {
 	Scanner sc = new Scanner(System.in);
 	
 	Random random = new Random();
-	static char []abc = {'A','B','C','D','E','F','G','H','I','J','K','L','M','N','Ñ','O','P','Q','R','S','T','U','V','W','X','Y','X'};
+	static char []abc = {'A','B','C','D','E','F','G','H','I','J','K','L','M','N','Ñ','O','P','Q','R','S','T','U','V','W','X','Y','Z'};
 	
 	
-	public String elegirPalabra (String[] palabras) {
+	public String elegirPalabra (String[] palabras, int esp, int eng) {
 		
 		int posicionPal = random.nextInt(palabras.length);
 		
 		String palabra = palabras[posicionPal];
+		if(posicionPal< esp) {
+			System.out.println("Estoy pensando en una palabra en ESPAÑOL");
+		}else {
+			System.out.println("Estoy pensando en una palabra en INGLÉS");
+		}
 		
 		return palabra;
 	}

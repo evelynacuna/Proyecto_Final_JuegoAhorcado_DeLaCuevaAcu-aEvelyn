@@ -328,6 +328,8 @@ public class Archivo {
 		}
 
 	}
+	
+	JuegoAhorcado ja = new JuegoAhorcado();
 
 	public void menu() {
 
@@ -374,6 +376,7 @@ public class Archivo {
 				if (palabras != null) {
 					ordenarPalabras(palabras);
 				}
+				ja.elegirPalabra(palabras, esp, eng);
 				System.out.println("Comenzando el juego....");
 				break;
 
