@@ -303,7 +303,31 @@ public class Archivo {
 	}
 
 	public void ordenarPalabras(String[] palabras) {
-
+		
+		ordenamientoShell(palabras, 0, esp);
+		ordenamientoShell(palabras, esp, esp + eng);
+	}
+	
+	public void ordenamientoShell(String[] palabras, int inicio, int fin) {
+		
+		int salto = (fin - inicio) / 2;
+		
+		while(salto> 0) {
+			for(int i = inicio + salto; i< fin; i++) {
+				String aux = palabras[i];
+				
+				int j = i;
+				
+				while(j - salto >= inicio && palabras[j-salto].compareTo(aux)> 0) {
+					palabras[j] = palabras[j - salto];
+					j = j - salto;
+				}
+				
+				palabras[j] = aux;
+			}
+			salto = salto/2;
+		}
+		
 	}
 
 	public void menu() {
@@ -346,7 +370,11 @@ public class Archivo {
 
 			case "4":
 				//System.out.println(Arrays.toString(cargarPalabras()));
-				cargarPalabras();
+				String []palabras = cargarPalabras();
+				
+				if(palabras!= null) {
+					ordenarPalabras(palabras);
+				}
 				System.out.println("Comenzando el juego....");
 				break;
 
