@@ -100,7 +100,7 @@ public class Archivo {
 						esp = cantEsp;
 						pw.println(esp);
 						sc.nextLine();
-						if (cantEsp <= 0) {
+						if (cantEsp < 0) {
 							System.out.println("\nERROR!. Debe de ingresar un número MAYOR a 0");
 							continue;
 						}
@@ -119,7 +119,7 @@ public class Archivo {
 						pw.println(eng);
 						sc.nextLine();
 
-						if (eng <= 0) {
+						if (eng < 0) {
 							System.out.println("\n ERROR! Debe de ingresar un numero MAYOR a 0");
 							continue;
 						}
@@ -241,7 +241,7 @@ public class Archivo {
 			esp = Integer.parseInt(lineaEsp);
 			eng = Integer.parseInt(lineaEng);
 
-			if (esp <= 0 || eng <= 0) {
+			if (esp < 0 || eng < 0) {
 				System.out.println("\nERROR! cantidades del archivo incorrectas");
 				return null;
 			}
