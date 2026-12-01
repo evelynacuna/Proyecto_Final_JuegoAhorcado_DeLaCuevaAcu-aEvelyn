@@ -14,6 +14,7 @@ public class Archivo {
 	File archivo = new File("palabras.txt");
 
 	public void verificarArchivo() {
+		
 		if (archivo.exists()) {
 			System.out.println("Archivo verificado CORRECTAMENTE!");
 		} else {
@@ -154,7 +155,7 @@ public class Archivo {
 									if (wo1g.matches("[A-Z]+")) {
 										pw.println(wo1g);
 									} else {
-										contador = 0;
+										contador--;
 										i = i - 1;
 										System.out.println("ERROR! Solo debes de ingresar letras. Intenta otra vez");
 									}
@@ -190,7 +191,38 @@ public class Archivo {
 	}
 
 	public String cargarPalabras() {
+		
+		if(!archivo.exists()) {
+			System.out.println("El archivo no existe");
+		}else {
+			
+			
+		}
 
+
+		BufferedReader br = null;
+		FileReader fr = null;
+		
+		String [] esp; 
+		String []eng;
+
+		try {
+
+			fr = new FileReader(archivo);
+			br = new BufferedReader(fr);
+			String linea;
+			
+			while ((linea =br.readLine()) != null) {
+				
+			
+			}
+			
+			
+			
+			
+		} catch (Exception e) {
+			// TODO: handle exception
+		}
 		return null;
 	}
 
@@ -234,7 +266,18 @@ public class Archivo {
 				break;
 
 			case "2":
-				llenarArchivo();
+				try {
+				String linea;
+				
+				BufferedReader br = new BufferedReader(new FileReader(archivo));
+				if((linea=br.readLine())!=null) {
+					System.out.println("ERROR! El archivo ya esta lleno");
+				}else {
+					llenarArchivo();
+				}
+				}catch(Exception e){
+					System.out.println("ERROR! " + e.getMessage());
+				}
 				break;
 
 			case "3":
