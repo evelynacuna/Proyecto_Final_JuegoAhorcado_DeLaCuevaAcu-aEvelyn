@@ -10,7 +10,7 @@ public class Pila {
 	}
 	
 	public void insertarLetra(char letra) {
-		if(emptyStack()) {
+		if(pilaVacia()) {
 			peak++;
 			letraIngresada[peak] = letra;
 			
@@ -22,7 +22,7 @@ public class Pila {
 	
 	private boolean pilaLlena() {
 		
-		return true;
+		return peak == -1;
 	}
 	
 	
