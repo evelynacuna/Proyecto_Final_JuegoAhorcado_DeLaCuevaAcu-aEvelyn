@@ -33,7 +33,12 @@ public class Pila {
 	}
 	
 	public void eliminarCima() {
-		
+		if(pilaLlena()) {
+			System.out.println("La cima se encuentra vacia");
+		}else {
+			letraIngresada[peak] = '\0';
+			peak--;
+		}
 	}
 	
 	public char mostrarCima() {
