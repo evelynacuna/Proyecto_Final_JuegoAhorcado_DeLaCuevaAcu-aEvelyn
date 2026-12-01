@@ -30,8 +30,8 @@ public class Archivo {
 
 		int esp = 0; // Para las palabras en español
 		int eng = 0; // Para las palabras en ingles
-		int n; //Cantidad de palabras a ingresar
-		
+		int n; // Cantidad de palabras a ingresar
+
 		try {
 
 			System.out.println("\n===== LLENAR ARCHIVO =====");
@@ -40,7 +40,7 @@ public class Archivo {
 							// entre a la condición
 
 				System.out.print("\nIngrese la cantidad de palabras con las que desea jugar: ");
-				
+
 				try {
 					n = sc.nextInt();
 					sc.nextLine();
@@ -56,9 +56,8 @@ public class Archivo {
 				}
 
 			}
-			
-			String palabras[] = new String[n];
 
+			String palabras[] = new String[n];
 
 			fr = new FileReader(archivo);
 			br = new BufferedReader(fr);
@@ -69,7 +68,6 @@ public class Archivo {
 			do {
 				while (true) {
 					System.out.print("\n¿Cuántas en español?: ");
-					
 
 					try {
 						esp = sc.nextInt();
@@ -90,8 +88,8 @@ public class Archivo {
 					try {
 						eng = sc.nextInt();
 						sc.nextLine();
-						
-						if(eng <=0) {
+
+						if (eng <= 0) {
 							System.out.println("\n ERROR! Debe de ingresar un numero MAYOR a 0");
 							continue;
 						}
@@ -110,26 +108,60 @@ public class Archivo {
 					System.out.println("\nEstas ingresando MENOS palabras de las que indicaste!!. Intenta otra vez");
 				} else if ((esp + eng) == n) {
 
-					
 					if (esp > 0) {
+						String wo2 = "";
 						System.out.println("\n----- Palabras en ESPAÑOL ----");
-						for (int i = 0; i < esp; i++) {
-							System.out.print("Palabra " + (i + 1) + ": ");
-							String wo = sc.nextLine().toUpperCase().trim();
 
-							pw.println(wo);
+						boolean guardado = false;
+						while (!guardado) {
+							while (wo2.equals("")) {
+								int i = 0;
+								for (i = 0; i < esp; i++) {
+									System.out.print("Palabra " + (i + 1) + ": ");
+									String wo = sc.nextLine().toUpperCase().trim();
+
+									wo2 = wo;
+									if (wo2.matches("[A-ZÁÉÍÓÜÚÑ]+")) {
+										
+										pw.println(wo2);
+										continue;
+									} else {
+										i = i - 1;
+										System.out.println("ERROR! Solo debes ingresar letras. Intenta otra vez");
+
+									}
+								}
+
+								guardado = true;
+							}
 
 						}
 					}
 
 					if (eng > 0) {
+						String wo1g = "";
 						System.out.println("\n----- Palabras en Inglés -----");
-						for (int i = esp; i < palabras.length; i++) {
-							System.out.print("Palabra " + (i + 1) + ": ");
-							String wo2 = sc.nextLine().toUpperCase().trim();
+						int i = 0;
+						int contador = 0;
+						boolean guardado = false;
+						while (!guardado) {
+							while (wo1g.equals("")) {
+								for (i = esp; i < palabras.length; i++) {
+									contador++;
+									System.out.print("Palabra " + contador  + ": ");
+									String wo2 = sc.nextLine().toUpperCase().trim();
+									wo1g = wo2;
+									if (wo1g.matches("[A-Z]+")) {
+										pw.println(wo1g);
+									} else {
+										contador = 0;
+										i = i - 1;
+										System.out.println("ERROR! Solo debes de ingresar letras. Intenta otra vez");
+									}
 
-							pw.println(wo2);
-
+								}
+								guardado = true;
+							}
 						}
 					}
 				}
