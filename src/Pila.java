@@ -22,13 +22,13 @@ public class Pila {
 	
 	private boolean pilaLlena() {
 		
-		return peak == -1;
+		return peak == letraIngresada.length-1;
 	}
 	
 	
 	private boolean pilaVacia() {
 		
-		return true;
+		return peak == -1;
 		
 	}
 	
