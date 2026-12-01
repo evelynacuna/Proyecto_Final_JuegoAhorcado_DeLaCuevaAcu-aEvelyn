@@ -1,57 +1,178 @@
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Archivo {
-	Scanner sc = new Scanner (System.in);
+	Scanner sc = new Scanner(System.in);
 
 	File archivo = new File("palabras.txt");
-	
+
 	public void verificarArchivo() {
-		if(archivo.exists()) {
+		if (archivo.exists()) {
 			System.out.println("Archivo verificado CORRECTAMENTE!");
-		}else {
+		} else {
 			System.out.println("Archivo inexistente");
 		}
 	}
-	
+
 	public void llenarArchivo() {
+
+		BufferedReader br = null;
+		FileReader fr = null;
+		FileWriter fw = null;
+		PrintWriter pw = null;
+
+		int esp = 0; // Para las palabras en español
+		int eng = 0; // Para las palabras en ingles
+		int n; //Cantidad de palabras a ingresar
 		
+		String palabras[] = new String[esp + eng];
+		try {
+
+			System.out.println("\n===== LLENAR ARCHIVO =====");
+
+			while (true) { // Este while(true) nos ayuda ha que el bucle se repita infinitamente hasta que
+							// entre a la condición
+
+				System.out.print("\nIngrese la cantidad de palabras con las que desea jugar: ");
+				n = sc.nextInt();
+				try {
+
+					if (n <= 0) {
+						System.out.println("\nError. Debe de ingresar un número mayor a 0");
+						continue;
+					}
+
+					break;
+				} catch (InputMismatchException e) {
+					System.out.println("\nError. Debe de ingresar un NÚMERO");
+				}
+
+			}
+
+			fr = new FileReader(archivo);
+			br = new BufferedReader(fr);
+
+			fw = new FileWriter(archivo);
+			pw = new PrintWriter(fw);
+
+			do {
+				while (true) {
+					System.out.print("\n¿Cuántas en español?: ");
+					esp = sc.nextInt();
+
+					sc.nextLine();
+					try {
+						if (esp <= 0) {
+							System.out.println("\nError. Debe de ingresar un número mayor a 0");
+						}
+						break;
+					} catch (InputMismatchException e) {
+						System.out.println("Error. Debe de ingresar un NÚMERO");
+					}
+				}
+				while (true) {
+					System.out.print("¿Cuantás en inglés?: ");
+					eng = sc.nextInt();
+
+					try {
+						break;
+					} catch (InputMismatchException e) {
+						System.out.println("Error. Debe de ingresar un NÚMERO");
+					}
+
+				}
+
+				if ((esp + eng) > n) {
+					System.out.println(
+							"\nEstas intentando de ingresar MÁS palabras de las que indicaste!!. Intenta otra vez");
+				} else if ((esp + eng) < n) {
+					System.out.println("\nEstas ingresando MENOS palabras de las que indicaste!!. Intenta otra vez");
+				} else if ((esp + eng) == n) {
+
+					
+					if (esp > 0) {
+						System.out.println("\n----- Palabras en ESPAÑOL ----");
+						for (int i = 0; i < esp; i++) {
+							System.out.print("Palabra " + (i + 1) + ": ");
+							String wo = sc.nextLine().toUpperCase().trim();
+
+							pw.print(wo);
+
+						}
+					}
+
+					if (eng > 0) {
+						System.out.println("\n----- Palabras en Inglés -----");
+						for (int i = esp; i < palabras.length; i++) {
+							System.out.print("Palabra " + (i + 1) + ": ");
+							String wo2 = sc.nextLine().toUpperCase().trim();
+
+							pw.print(wo2);
+
+						}
+					}
+				}
+			} while ((esp + eng) != n);
+
+			System.out.println("\nPalabras guardadas ¡CORRECTAMENTE!");
+
+			if (br != null) {
+				br.close();
+			}
+			if (fr != null) {
+				fr.close();
+			}
+			if (pw != null) {
+				pw.close();
+			}
+		} catch (FileNotFoundException e) {
+			System.out.println("No fue posible encontrar el archivo");
+
+		} catch (IOException e) {
+			System.out.println("Error de lectura del archivo");
+		} catch (NumberFormatException e) {
+			System.out.println("Error. debes de ingresar un numero");
+		}
+
 	}
-	
+
 	public String cargarPalabras() {
-		
+
 		return null;
 	}
-	
-	
+
 	public void borrarArchivo() {
-		if(!archivo.exists()) {
+		if (!archivo.exists()) {
 			System.out.println("Archivo inexistente");
-		}else {
+		} else {
 			try {
 				FileWriter fw = new FileWriter(archivo);
 				PrintWriter pw = new PrintWriter(fw);
-				
+
 				pw.print("");
 				System.out.println("El archivo ha sido borrado CORRECTAMENTE");
 				pw.close();
-			}catch(IOException e) {
+			} catch (IOException e) {
 				System.out.println("Error al eliminar el archivo");
 			}
 		}
 	}
-	
+
 	public void ordenarPalabras(String[] palabras) {
-		
+
 	}
-	
+
 	public void menu() {
-		
+
 		String opcion;
-		
+
 		do {
 			System.out.println("-------------- MENU: JUEGO AHORCADO --------------");
 			System.out.println("1. Verificar Archivo");
@@ -60,31 +181,31 @@ public class Archivo {
 			System.out.println("4. Jugar");
 			System.out.println("5. Salir del juego");
 			opcion = sc.nextLine();
-			
-			switch(opcion) {
+
+			switch (opcion) {
 			case "1":
 				verificarArchivo();
 				break;
-			
+
 			case "2":
 				llenarArchivo();
 				break;
-				
+
 			case "3":
 				borrarArchivo();
 				break;
-				
+
 			case "4":
 				System.out.println("Comenzando el juego....");
 				break;
-				
-			case "5": 
+
+			case "5":
 				System.out.println("Saliendo del juego.....");
 				break;
-				
+
 			default:
 				System.out.println("Opcion no valida. Intente otra vez");
 			}
-		}while(opcion != "5");
+		} while (opcion != "5");
 	}
 }

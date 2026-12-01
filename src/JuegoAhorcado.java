@@ -10,7 +10,9 @@ public class JuegoAhorcado {
 	
 	public String elegirPalabra (String[] palabras) {
 		
-		String palabra = palabras[random.nextInt(palabras.length)];
+		int posicionPal = random.nextInt(palabras.length);
+		
+		String palabra = palabras[posicionPal];
 		
 		return palabra;
 	}
