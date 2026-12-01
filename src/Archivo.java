@@ -5,6 +5,7 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.Arrays;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -14,12 +15,40 @@ public class Archivo {
 	File archivo = new File("palabras.txt");
 
 	public void verificarArchivo() {
-		
+
 		if (archivo.exists()) {
 			System.out.println("Archivo verificado CORRECTAMENTE!");
 		} else {
 			System.out.println("Archivo inexistente");
 		}
+	}
+
+	private int esp = 0; // Para las palabras en español
+	private int eng = 0; // Para las palabras en ingles
+	private int n; // Cantidad de palabras a ingresar
+
+	public int getEsp() {
+		return esp;
+	}
+
+	public void setEsp(int esp) {
+		this.esp = esp;
+	}
+
+	public int getEng() {
+		return eng;
+	}
+
+	public void setEng(int eng) {
+		this.eng = eng;
+	}
+
+	public int getN() {
+		return n;
+	}
+
+	public void setN(int n) {
+		this.n = n;
 	}
 
 	public void llenarArchivo() {
@@ -28,10 +57,6 @@ public class Archivo {
 		FileReader fr = null;
 		FileWriter fw = null;
 		PrintWriter pw = null;
-
-		int esp = 0; // Para las palabras en español
-		int eng = 0; // Para las palabras en ingles
-		int n; // Cantidad de palabras a ingresar
 
 		try {
 
@@ -71,9 +96,11 @@ public class Archivo {
 					System.out.print("\n¿Cuántas en español?: ");
 
 					try {
-						esp = sc.nextInt();
+						int cantEsp = sc.nextInt();
+						esp = cantEsp;
+						pw.println(esp);
 						sc.nextLine();
-						if (esp <= 0) {
+						if (cantEsp <= 0) {
 							System.out.println("\nERROR!. Debe de ingresar un número MAYOR a 0");
 							continue;
 						}
@@ -87,7 +114,9 @@ public class Archivo {
 					System.out.print("¿Cuantás en inglés?: ");
 
 					try {
-						eng = sc.nextInt();
+						int cantEng = sc.nextInt();
+						eng = cantEng;
+						pw.println(eng);
 						sc.nextLine();
 
 						if (eng <= 0) {
@@ -123,7 +152,7 @@ public class Archivo {
 
 									wo2 = wo;
 									if (wo2.matches("[A-ZÁÉÍÓÜÚÑ]+")) {
-										
+
 										pw.println(wo2);
 										continue;
 									} else {
@@ -149,7 +178,7 @@ public class Archivo {
 							while (wo1g.equals("")) {
 								for (i = esp; i < palabras.length; i++) {
 									contador++;
-									System.out.print("Palabra " + contador  + ": ");
+									System.out.print("Palabra " + contador + ": ");
 									String wo2 = sc.nextLine().toUpperCase().trim();
 									wo1g = wo2;
 									if (wo1g.matches("[A-Z]+")) {
@@ -190,40 +219,70 @@ public class Archivo {
 
 	}
 
-	public String cargarPalabras() {
-		
-		if(!archivo.exists()) {
-			System.out.println("El archivo no existe");
-		}else {
-			
-			
-		}
+	public String[] cargarPalabras() {
 
-
-		BufferedReader br = null;
 		FileReader fr = null;
-		
-		String [] esp; 
-		String []eng;
+		BufferedReader br = null;
+
+		String[] palabras = null;
 
 		try {
-
 			fr = new FileReader(archivo);
 			br = new BufferedReader(fr);
-			String linea;
-			
-			while ((linea =br.readLine()) != null) {
-				
-			
+
+			String lineaEsp = br.readLine();
+			String lineaEng = br.readLine();
+
+			if (lineaEsp == null || lineaEng == null) {
+				System.out.println("\nERROR! El archivo no esta completo");
+				return null;
 			}
+
+			esp = Integer.parseInt(lineaEsp);
+			eng = Integer.parseInt(lineaEng);
+
+			if (esp <= 0 || eng <= 0) {
+				System.out.println("\nERROR! cantidades del archivo incorrectas");
+				return null;
+			}
+
+			n = esp + eng;
+
+			palabras = new String[n];
+
+			for (int i = 0; i < n; i++) {
+				String linea = br.readLine();
+
+				if (linea == null) {
+					System.out.println("\nERROR! Faltan palabras en el archivo");
+					return null;
+				}
+
+				palabras[i] = linea;
+			}
+
+			System.out.println("Cargando palabras.......");
+			System.out.println("Total de palabras cargadas: " + n);
+
 			
-			
-			
-			
-		} catch (Exception e) {
-			// TODO: handle exception
+		} catch (FileNotFoundException e) {
+			System.out.println("Archivo inexistente");
+		} catch (NumberFormatException e) {
+			System.out.println("\nERROR! " + e.getMessage());
+		} catch (IOException e) {
+			System.out.println("\nERROR! No se ha leido el archivo correctamente");
+		} finally {
+
+			try {
+				if (br != null) {
+					br.close();
+				}
+			} catch (IOException e) {
+				System.out.println("\nERROR! no se ha podido cerrar el archivo");
+			}
 		}
-		return null;
+		return palabras;
+
 	}
 
 	public void borrarArchivo() {
@@ -252,12 +311,13 @@ public class Archivo {
 		String opcion;
 
 		do {
-			System.out.println("-------------- MENU: JUEGO AHORCADO --------------");
+			System.out.println("\n========== MENU: JUEGO AHORCADO ==========");
 			System.out.println("1. Verificar Archivo");
 			System.out.println("2. Llenar Archivo con Palabras");
 			System.out.println("3. Borrar Archivo");
 			System.out.println("4. Jugar");
 			System.out.println("5. Salir del juego");
+			System.out.print("Elije una opcion: ");
 			opcion = sc.nextLine();
 
 			switch (opcion) {
@@ -267,15 +327,15 @@ public class Archivo {
 
 			case "2":
 				try {
-				String linea;
-				
-				BufferedReader br = new BufferedReader(new FileReader(archivo));
-				if((linea=br.readLine())!=null) {
-					System.out.println("ERROR! El archivo ya esta lleno");
-				}else {
-					llenarArchivo();
-				}
-				}catch(Exception e){
+					String linea;
+
+					BufferedReader br = new BufferedReader(new FileReader(archivo));
+					if ((linea = br.readLine()) != null) {
+						System.out.println("\nERROR! El archivo ya esta lleno");
+					} else {
+						llenarArchivo();
+					}
+				} catch (Exception e) {
 					System.out.println("ERROR! " + e.getMessage());
 				}
 				break;
@@ -285,6 +345,8 @@ public class Archivo {
 				break;
 
 			case "4":
+				//System.out.println(Arrays.toString(cargarPalabras()));
+				cargarPalabras();
 				System.out.println("Comenzando el juego....");
 				break;
 
