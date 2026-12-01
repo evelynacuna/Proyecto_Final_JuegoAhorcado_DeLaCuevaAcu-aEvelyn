@@ -10,7 +10,7 @@ public class Pila {
 	}
 	
 	public void insertarLetra(char letra) {
-		if(pilaVacia()) {
+		if(!pilaLlena()) {
 			peak++;
 			letraIngresada[peak] = letra;
 			
@@ -33,7 +33,7 @@ public class Pila {
 	}
 	
 	public void eliminarCima() {
-		if(pilaLlena()) {
+		if(pilaVacia()) {
 			System.out.println("La cima se encuentra vacia");
 		}else {
 			letraIngresada[peak] = '\0';
@@ -42,7 +42,7 @@ public class Pila {
 	}
 	
 	public char mostrarCima() {
-		if(pilaLlena()) {
+		if(!pilaVacia()) {
 			return letraIngresada[peak];
 		}
 		return '\0';
