@@ -48,10 +48,30 @@ public class JuegoAhorcado {
 			
 	}
 	
-	public String obtenerPalabraAdivinada(String palabraRandom, char letraIngresada) {
+	public String obtenerPalabraAdivinada(String palabraRandom, char []letraIngresada) {
+		String palabraAdivinada = "";
+		
+		for(int i =0; i<palabraRandom.length(); i++) {
+			char letra =palabraRandom.charAt(i);
+			boolean find = false;
+			
+			for (int j = 0; j<letraIngresada.length; j++) {
+				if(letra==letraIngresada[j]) {
+					find = true;
+					break;
+				}
+			}
+			
+			if(find) {
+				palabraAdivinada += letra + " ";
+			}else {
+				palabraAdivinada += "_";
+			}
+		}
 		
 		
-		return null;
+		
+		return palabraAdivinada;
 	}
 	
 	
