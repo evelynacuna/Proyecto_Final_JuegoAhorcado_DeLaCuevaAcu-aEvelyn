@@ -19,6 +19,7 @@ public class Pila {
 		}
 			
 		}
+
 	
 	private boolean pilaLlena() {
 		
@@ -74,7 +75,6 @@ public class Pila {
 	public void eliminarLetras() {
 		if(peak >= 0) {
 			peak = -1;
-			System.out.println("La pila ha sido ELIMINADA");
 		}
 	}
 }

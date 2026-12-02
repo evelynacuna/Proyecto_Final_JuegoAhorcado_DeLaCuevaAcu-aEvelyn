@@ -5,7 +5,6 @@ public class JuegoAhorcado {
 	Scanner sc = new Scanner(System.in);
 	Pila pila;
 	Oportunidades op;
-	
 
 	public JuegoAhorcado(Pila pila) {
 		this.pila = pila;
@@ -13,8 +12,8 @@ public class JuegoAhorcado {
 	}
 
 	Random random = new Random();
-	static char[] abc = { 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'Ñ', 'O', 'P', 'Q', 'R',
-			'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z' };
+	static char[] abc = { 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N','Ñ', 'O', 'P', 'Q', 'R',
+			'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
 
 	public String elegirPalabra(String[] palabras, int esp, int eng) {
 
@@ -29,83 +28,84 @@ public class JuegoAhorcado {
 
 		return palabra;
 	}
-	
-public void inicioAhorcado(String [] palabras, int esp, int eng) {
+
+	public void inicioAhorcado(String[] palabras, int esp, int eng) {
+
 		
 		String palabraAdivinar = elegirPalabra(palabras, esp, eng);
-		
-		System.out.println("==========================================");
 		System.out.println("¡¡¡COMENCEMOS EL JUEGO!!!");
 
 		boolean adivinada = false;
 
-		while(op.getIntentos()>0 && !adivinada){
+		String letras = "";
+		while (op.getIntentos() > 0 && !adivinada) {
+			System.out.println("==========================================");
 			System.out.println("Te quedan " + op.getIntentos() + " intentos");
+			System.out.println("LETRAS DISPONIBLES: " + obtenerLetrasDisponibles(pila.obtenerLetras()));
 			System.out.println("PALABRA: " + obtenerPalabraAdivinada(palabraAdivinar, pila.obtenerLetras()));
-			System.out.println("LETRAS DISPONIBLES"  + obtenerLetrasDisponibles(pila.obtenerLetras()));
-			System.out.println("INGRESA UNA LETRA: ");
+			System.out.println("LETRAS INGRESADAS: " + letras);
+			System.out.print("INGRESA UNA LETRA: ");
 			String letter = sc.next().toUpperCase();
-			
-			
-			if(letter.length()!=1) {
-				System.out.println("ERROR! Ingresa solo UNA letra. Intenta otra vez");
+
+			if (letter.length() != 1) {
+				System.out.println("\nERROR! Ingresa solo UNA letra. Intenta otra vez");
 				continue;
 			}
-			
+
 			char letra = letter.charAt(0);
-			
+
 			boolean correcta = false;
-			for(int i = 0; i<abc.length;i++) {
-				if(letra == abc[i]) {
+			for (int i = 0; i < abc.length; i++) {
+				if (letra == abc[i]) {
 					correcta = true;
 					break;
 				}
 			}
-			
-			if(!correcta) {
-				System.out.println("ERROR! Debes de ingresar una LETRA. Intenta otra vez");
+
+			if (!correcta) {
+				System.out.println("\nERROR! Debes de ingresar una LETRA. Intenta otra vez");
 				continue;
 			}
-			
-			if(pila.letraRepetida(letra)) {
-				System.out.println("ERROR! Ya ingresaste esa letra. Intenta otra vez");
+
+			if (pila.letraRepetida(letra)) {
+				System.out.println("\nERROR! Ya ingresaste esa letra. Intenta otra vez");
 				continue;
 			}
-			
+
 			pila.insertarLetra(letra);
-			
+			letras += letra + "-" ;
+
 			boolean encontrada = false;
-			for(int i =0;i<palabraAdivinar.length(); i++) {
-				if(letra == palabraAdivinar.charAt(i)) {
+			for (int i = 0; i < palabraAdivinar.length(); i++) {
+				if (letra == palabraAdivinar.charAt(i)) {
 					encontrada = true;
 					break;
 				}
 			}
-			
-			if(!encontrada) {
+
+			if (!encontrada) {
 				op.descontarIntentos();
-				System.out.println("UUUYYY! Esa letra no esta en el palabra ");
-				
-			}else {
-				System.out.println("EXCELENTE! Le atinaste, la letra " + letra + " si se encuentra en la palabra");
+				System.out.println("\nUUUYYY! Esa letra no esta en el palabra ");
+
+			} else {
+				System.out.println("\nEXCELENTE! Le atinaste, la letra " + letra + " si se encuentra en la palabra");
 			}
 			
+		
 			adivinada = seAdivinoPalabra(palabraAdivinar, pila.obtenerLetras());
 		}
-			if(adivinada) {
-				System.out.println("FELICIDADES! la palabra era " + palabraAdivinar);
-				
-			}else {
-				System.out.println("Oopss! Se han terminado tus intentos");
-				System.out.println("La palabra secreta era " + palabraAdivinar);
-			}
-			
-			pila.eliminarLetras();
-			op.reiniciarIntentos();
-			
-	}
+		if (adivinada) {
+			System.out.println("\nFELICIDADES! la palabra era " + palabraAdivinar);
 
-	
+		} else {
+			System.out.println("\nOopss! Se han terminado tus intentos");
+			System.out.println("La palabra secreta era " + palabraAdivinar);
+		}
+		
+		pila.eliminarLetras();
+		op.reiniciarIntentos();
+
+	}
 
 	public boolean seAdivinoPalabra(String palabraRandom, char[] letraIngresada) {
 
@@ -175,4 +175,6 @@ public void inicioAhorcado(String [] palabras, int esp, int eng) {
 
 		return letrasDisponibles;
 	}
+	
+	
 }
