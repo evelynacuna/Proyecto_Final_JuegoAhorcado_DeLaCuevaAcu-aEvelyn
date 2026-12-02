@@ -9,5 +9,10 @@ public class Oportunidades {
 		if (intentos > 0) {
 			intentos--;
 		}
+		
+	}
+	
+	public void reiniciarIntentos() {
+		intentos = 10;
 	}
 }

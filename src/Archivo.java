@@ -10,6 +10,9 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Archivo {
+	
+	Pila pila;
+	JuegoAhorcado ja;
 	Scanner sc = new Scanner(System.in);
 
 	File archivo = new File("palabras.txt");
@@ -329,7 +332,8 @@ public class Archivo {
 
 	}
 	
-	JuegoAhorcado ja = new JuegoAhorcado();
+	
+	
 
 	public void menu() {
 
@@ -375,9 +379,14 @@ public class Archivo {
 
 				if (palabras != null) {
 					ordenarPalabras(palabras);
+					
+					pila = new Pila(27);
+					ja = new JuegoAhorcado(pila);
+					
+					System.out.println("Comenzando el juego....");
+					ja.inicioAhorcado(palabras, esp, eng);
 				}
-				ja.elegirPalabra(palabras, esp, eng);
-				System.out.println("Comenzando el juego....");
+				
 				break;
 
 			case "5":
