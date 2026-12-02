@@ -22,7 +22,7 @@ public class JuegoAhorcado {
 		return palabra;
 	}
 	
-	public void inicioAhorcado(String chooseWord) {
+	public void inicioAhorcado(String [] palabras, int esp, int eng) {
 		
 	}
 	
@@ -75,8 +75,26 @@ public class JuegoAhorcado {
 	}
 	
 	
-	public String obtenerLetrasDisponibles() {
+	public String obtenerLetrasDisponibles(char[] letrasIngresadas) {
+		String letrasDisponibles = "";
 		
-		return null;
+		for (int i = 0; i < abc.length ;i++) {
+			boolean find = false;
+			
+			for (int j = 0; j<letrasIngresadas.length; j++) {
+				if(abc[i] == letrasIngresadas[i]) {
+					find = true;
+					break;
+				}
+			}
+			
+			if(!find) {
+				letrasDisponibles += abc[i] + " ";
+			}else {
+				letrasDisponibles +=  "_";
+			}
+		}
+		
+		return letrasDisponibles;
 	}
 }
