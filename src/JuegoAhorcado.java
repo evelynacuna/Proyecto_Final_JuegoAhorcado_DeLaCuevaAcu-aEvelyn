@@ -36,7 +36,6 @@ public class JuegoAhorcado {
 		System.out.println("¡¡¡COMENCEMOS EL JUEGO!!!");
 
 		boolean adivinada = false;
-
 		String letras = "";
 		while (op.getIntentos() > 0 && !adivinada) {
 			System.out.println("==========================================");
@@ -45,7 +44,8 @@ public class JuegoAhorcado {
 			System.out.println("PALABRA: " + obtenerPalabraAdivinada(palabraAdivinar, pila.obtenerLetras()));
 			System.out.println("LETRAS INGRESADAS: " + letras);
 			System.out.print("INGRESA UNA LETRA: ");
-			String letter = sc.next().toUpperCase();
+			String letter = sc.nextLine().toUpperCase().trim();
+			
 
 			if (letter.length() != 1) {
 				System.out.println("\nERROR! Ingresa solo UNA letra. Intenta otra vez");
@@ -73,7 +73,8 @@ public class JuegoAhorcado {
 			}
 
 			pila.insertarLetra(letra);
-			letras += letra + "-" ;
+			letras += letra + " ";
+			
 
 			boolean encontrada = false;
 			for (int i = 0; i < palabraAdivinar.length(); i++) {
